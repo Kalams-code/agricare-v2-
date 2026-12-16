@@ -425,7 +425,7 @@
     document.body.appendChild(backdrop);
   }
 
-  function renderPuterDiagnosis(text, latencyMs) {
+  function renderAiDiagnosis(text, latencyMs) {
     const container = document.getElementById('pestResult');
     if (!container) return;
     const { el, clearNode } = global.Security;
@@ -434,7 +434,7 @@
     const card = el('div', { className: 'diag-card' });
     card.appendChild(el('div', { className: 'diag-header' }, [
       el('div', {}, [
-        el('div', { className: 'diag-title', text: 'Puter Vision AI — ছবি বিশ্লেষণ' }),
+        el('div', { className: 'diag-title', text: 'Google AI — ছবি বিশ্লেষণ' }),
         el('div', { className: 'diag-subtitle', text: `আপলোড করা ছবির AI ব্যাখ্যা · সময়: ${latencyMs.toLocaleString('bn-BD')} ms` })
       ]),
       el('span', { className: 'tag warning', text: 'নিশ্চিত রোগ নয়' })
@@ -470,32 +470,7 @@
     const analyzeBtn = document.getElementById('analyzePestBtn');
     const demoWrap = document.getElementById('demoSampleButtons');
     const laser = document.getElementById('scanLaser');
-    const authStatus = document.getElementById('diagnosePuterStatus');
-    const loginBtn = document.getElementById('diagnosePuterLoginBtn');
     const { el, clearNode } = global.Security;
-
-    async function refreshPuterAuth() {
-      if (!global.AgriPuterAI) return;
-      try {
-        await global.AgriPuterAI.initialize();
-        const signedIn = global.AgriPuterAI.isAuthenticated();
-        if (authStatus) {
-          authStatus.textContent = signedIn ? 'Puter লগইন আছে — Vision/OCR প্রস্তুত' : 'Puter লগইন প্রয়োজন — আপনার Puter ব্যালেন্স/কোটা ব্যবহার হবে';
-          authStatus.className = `alert ${signedIn ? 'success' : 'info'}`;
-        }
-        if (loginBtn) loginBtn.hidden = signedIn;
-      } catch (error) {
-        if (authStatus) {
-          authStatus.textContent = global.AgriPuterAI.handleError(error);
-          authStatus.className = 'alert danger';
-        }
-      }
-    }
-    if (loginBtn) loginBtn.addEventListener('click', async () => {
-      try { await global.AgriPuterAI.login(); await refreshPuterAuth(); global.AppShell?.toast('Puter লগইন সফল হয়েছে','success'); }
-      catch (error) { global.AppShell?.toast(global.AgriPuterAI.handleError(error),'error'); }
-    });
-    refreshPuterAuth();
 
     if (demoWrap) {
       clearNode(demoWrap);
@@ -528,7 +503,7 @@
           return;
         }
         if (!global.navigator.onLine) {
-          global.AppShell?.toast('আপনি অফলাইনে আছেন। Puter Vision-এর জন্য ইন্টারনেট চালু করুন।', 'error');
+          global.AppShell?.toast('ছবি বিশ্লেষণের জন্য ইন্টারনেট সংযোগ প্রয়োজন।', 'error');
           return;
         }
         analyzeBtn.disabled = true;
@@ -536,15 +511,14 @@
         const t0 = performance.now();
         try {
           const crop = cropSelect ? cropSelect.value : 'ধান';
-          await global.AgriPuterAI.initialize();
-          const text = await global.AgriPuterAI.diagnoseCrop(currentImageDataUrl, crop, global.Storage.getLang() === 'en' ? 'en' : 'bn');
+          const text = await global.AgriAI.diagnoseCrop(dataUrlToBlob(currentImageDataUrl), crop, global.Storage.getLang() === 'en' ? 'en' : 'bn');
           if (laser) laser.hidden = true;
           analyzeBtn.disabled = false;
-          renderPuterDiagnosis(text, Math.max(120, Math.round(performance.now() - t0)));
+          renderAiDiagnosis(text, Math.max(120, Math.round(performance.now() - t0)));
         } catch (err) {
           if (laser) laser.hidden = true;
           analyzeBtn.disabled = false;
-          global.AppShell?.toast(global.AgriPuterAI?.handleError(err) || err.message || 'ছবি বিশ্লেষণ করা যায়নি', 'error');
+          global.AppShell?.toast(err.message || 'ছবি বিশ্লেষণ করা যায়নি', 'error');
         }
       });
     }
@@ -636,11 +610,10 @@
           const clean = await global.Security.stripExifAndCompress(selectedFile);
           sourceFile = dataUrlToBlob(clean.dataUrl);
         }
-        await global.AgriPuterAI.initialize();
-        const text = await global.AgriPuterAI.extractTextFromImage(sourceFile, { model: 'mistral-ocr-latest' });
+        const text = await global.AgriAI.extractTextFromImage(sourceFile);
         clearNodeResult(resultEl, text);
       } catch (error) {
-        global.AppShell?.toast(global.AgriPuterAI.handleError(error),'error');
+        global.AppShell?.toast(error.message || 'OCR করা যায়নি','error');
       } finally { extractBtn.disabled=false; }
     });
 
@@ -661,12 +634,12 @@
       }},[el('i',{className:'fa-solid fa-arrow-up-right-from-square','aria-hidden':'true'}),' চ্যাটে পাঠান']));
       controls.appendChild(el('button',{type:'button',className:'secondary-btn',onClick:async()=>{
         try {
-          const answer = await global.AgriPuterAI.analyzeAgricultureDocument(text, global.Storage.getLang() === 'en'?'en':'bn');
+          const answer = await global.AgriAI.explainDocument(text, global.Storage.getLang() === 'en'?'en':'bn');
           clearNode(container);
-          container.appendChild(el('h3',{text:'Puter AI—নথি ব্যাখ্যা'}));
+          container.appendChild(el('h3',{text:'Google AI—নথি ব্যাখ্যা'}));
           container.appendChild(el('pre',{style:'white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.6;',text:answer}));
           container.appendChild(el('p',{style:'font-size:12px;color:var(--muted);',text:'এটি যাচাইহীন ব্যাখ্যা। প্রয়োগের আগে সরকারি কৃষি কর্মকর্তা ও অফিসিয়াল লেবেল দেখুন।'}));
-        } catch(error){ global.AppShell?.toast(global.AgriPuterAI.handleError(error),'error'); }
+        } catch(error){ global.AppShell?.toast(error.message || 'নথি ব্যাখ্যা করা যায়নি','error'); }
       }},[el('i',{className:'fa-solid fa-wand-magic-sparkles','aria-hidden':'true'}),' AI ব্যাখ্যা']));
       container.appendChild(controls);
     }
@@ -694,6 +667,5 @@
     initOcrTab();
   }
 
-  global.renderPuterDiagnosis = renderPuterDiagnosis;
-  global.DiagnosePage = global.DiagnosePage || { initDiagnosePage, renderPuterDiagnosis };
+  global.DiagnosePage = global.DiagnosePage || { initDiagnosePage, renderAiDiagnosis };
 })(window);

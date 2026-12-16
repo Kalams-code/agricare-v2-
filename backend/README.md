@@ -23,7 +23,18 @@ cd g:\Agricare-v1\backend
 
 Open `http://127.0.0.1:8000/diagnose.html` for the UI. API documentation is at `http://127.0.0.1:8000/docs`.
 
-The diagnosis scanner sends the EXIF-stripped, compressed image and selected crop as a multipart request to `POST /predict`. When the UI is opened from a separate local frontend server (or directly as a file), it targets `http://127.0.0.1:8000`; otherwise it uses the same origin. Keep the API running while analyzing images. The generated demo leaf images are synthetic and their model results are not meaningful for real diagnosis.
+The diagnosis scanner sends the EXIF-stripped, compressed image and selected crop as a multipart request to `POST /api/ai/diagnose`. Voice chat, OCR, and document explanation use `POST /api/ai/chat`, `/api/ai/ocr`, and `/api/ai/explain`. These routes call Google Gemini from this backend; the browser never receives the API key. When the UI is opened from a separate local frontend server (or directly as a file), it targets `http://127.0.0.1:8000`; otherwise it uses the same origin. Keep the API running while using AI features. The generated demo leaf images are synthetic and their model results are not meaningful for real diagnosis.
+
+## Google Gemini API configuration
+
+1. Install the backend requirements, including `google-genai` and `python-dotenv`.
+2. Paste your key after `GEMINI_API_KEY=` in `backend/.env`. This local file is loaded by the backend and ignored by Git. Never put the key in HTML, JavaScript, browser storage, or commit it.
+3. Optionally change `GOOGLE_AI_MODEL` in that file (defaults to `gemini-2.5-flash`).
+4. Restart Uvicorn after saving the file.
+
+The key is read only by `backend/main.py`; missing configuration returns HTTP 503. AI upload limits are 5 MB for leaf images and 10 MB for OCR documents. AI endpoints also have an in-process per-IP request limit.
+
+The current CORS configuration is permissive for local development. Before public deployment, restrict `allow_origins` to the frontend origin, configure HTTPS, and add real user authentication / gateway quotas and a shared rate limiter; the in-process IP limit is only a basic safeguard and is not sufficient by itself for a public service using a billable API key. Keep the frontend and API same-origin where possible, or configure the production API origin in `window.AGRICARE_API_BASE_URL` and allow that origin in the page CSP and backend CORS settings.
 
 ## Class names
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#064e3b">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.puter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000 https://js.puter.com https://api.puter.com https://puter.com; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; object-src 'none'; base-uri 'self';">
   <title>রোগ ও পোকা শনাক্তকরণ | AgriCare</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
         <a class="back-btn" href="index.html" aria-label="হোমে ফিরুন"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></a>
         <div class="back-header-text">
           <h1 class="back-title" data-bn="রোগ ও পোকা শনাক্তকরণ" data-en="AI Leaf Scan & EIL">রোগ ও পোকা শনাক্তকরণ</h1>
-          <p class="back-sub">Puter Vision পাতা স্ক্যান + EIL মাত্রা + লেবেল OCR</p>
+          <p class="back-sub">Google AI পাতা স্ক্যান + EIL মাত্রা + লেবেল OCR</p>
         </div>
         <div class="header-mini-actions">
           <button class="icon-btn" type="button" id="sunlightBtn" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
@@ -70,8 +70,7 @@
               </select>
             </div>
 
-            <div id="diagnosePuterStatus" class="alert info" style="margin-top:10px;">Puter লগইন পরীক্ষা হচ্ছে…</div>
-            <button type="button" class="secondary-btn" id="diagnosePuterLoginBtn" style="margin-top:8px;"><i class="fa-solid fa-right-to-bracket"></i> Puter দিয়ে লগইন</button>
+            <div class="alert info" style="margin-top:10px;">Google AI অনুরোধ নিরাপদে AgriCare সার্ভারের মাধ্যমে পাঠানো হবে।</div>
             <button class="primary-btn" type="button" id="analyzePestBtn">
               <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> ছবি বিশ্লেষণ করুন
             </button>
@@ -126,12 +125,12 @@
         <section id="tabOcrPanel" hidden>
           <div class="panel">
             <h3><i class="fa-solid fa-file-lines" aria-hidden="true"></i> কীটনাশক বা সার লেবেল পড়ুন</h3>
-            <p class="muted" style="font-size:12.5px;margin-bottom:12px;">ছবির Bengali/English লেখা Puter OCR দিয়ে পড়া হবে। OCR তথ্য যাচাইহীন কৃষি নির্দেশনা হিসেবে বিবেচনা করবেন না।</p>
+            <p class="muted" style="font-size:12.5px;margin-bottom:12px;">ছবির বাংলা/English লেখা Google AI দিয়ে পড়া হবে। OCR তথ্য যাচাইহীন কৃষি নির্দেশনা হিসেবে বিবেচনা করবেন না।</p>
             <div class="upload-box">
-              <input id="ocrImage" type="file" accept="image/jpeg,image/png,image/webp,image/tiff,application/pdf" capture="environment" aria-label="লেবেল বা দস্তাবেজ নির্বাচন করুন">
+              <input id="ocrImage" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" capture="environment" aria-label="লেবেল বা দস্তাবেজ নির্বাচন করুন">
             </div>
             <button class="primary-btn" type="button" id="ocrExtractBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> লেখা পড়ুন</button>
-            <div id="ocrPrivacy" class="privacy-pill" hidden><i class="fa-solid fa-lock"></i> নির্বাচিত ফাইলটি OCR-এর জন্য Puter.js-এ পাঠানো হবে</div>
+            <div id="ocrPrivacy" class="privacy-pill" hidden><i class="fa-solid fa-lock"></i> নির্বাচিত ফাইলটি OCR-এর জন্য AgriCare সার্ভারে পাঠানো হবে</div>
           </div>
           <div id="ocrResult" class="panel" style="display:none;"></div>
         </section>
@@ -154,7 +153,6 @@
   <script src="js/voice.js"></script>
   <script src="js/app-shell.js"></script>
   <script src="js/page-diagnose.js"></script>
-  <script src="https://js.puter.com/v2/"></script>
-  <script src="js/puter-ai.js"></script>
+  <script src="js/ai-client.js"></script>
 </body>
 </html>

@@ -134,9 +134,6 @@
     const micBtn = document.getElementById('micBtn');
     const statusEl = document.getElementById('voiceStatus');
     const resultEl = document.getElementById('voiceResult');
-    const authStatus = document.getElementById('puterAuthStatus');
-    const loginBtn = document.getElementById('puterLoginBtn');
-    const logoutBtn = document.getElementById('puterLogoutBtn');
     if (!input || !resultEl) return;
 
     const { el, clearNode } = global.Security;
@@ -164,18 +161,17 @@
         return;
       }
       clearNode(resultEl);
-      resultEl.appendChild(el('div', { className: 'tag', text: 'Puter AI কৃষি সহকারী' }));
-      const loading = el('p', { style: 'margin-top:10px;color:var(--muted);', text: 'Puter AI উত্তর তৈরি করছে…' });
+      resultEl.appendChild(el('div', { className: 'tag', text: 'Google AI কৃষি সহকারী' }));
+      const loading = el('p', { style: 'margin-top:10px;color:var(--muted);', text: 'Google AI উত্তর তৈরি করছে…' });
       resultEl.appendChild(loading);
       resultEl.classList.add('show');
 
       (async () => {
         try {
           if (!global.navigator.onLine) throw new Error('আপনি অফলাইনে আছেন। ইন্টারনেট চালু করে আবার চেষ্টা করুন।');
-          await global.AgriPuterAI.initialize();
-          const answer = await global.AgriPuterAI.generateFarmerAdvice(query, global.Storage.getLang() === 'en' ? 'en' : 'bn');
+          const answer = await global.AgriAI.chat(query, global.Storage.getLang() === 'en' ? 'en' : 'bn');
           clearNode(resultEl);
-          resultEl.appendChild(el('div', { className: 'tag', text: 'Puter AI কৃষি সহকারী' }));
+          resultEl.appendChild(el('div', { className: 'tag', text: 'Google AI কৃষি সহকারী' }));
           resultEl.appendChild(el('h4', { style: 'font-size:15px;font-weight:800;margin:8px 0;color:var(--green-dark);', text: 'কৃষি পরামর্শ' }));
           resultEl.appendChild(el('pre', { style: 'white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.65;margin:0;color:var(--ink-secondary);', text: answer }));
           const controls = el('div', { className: 'tts-controls', style: 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;' }, [
@@ -188,7 +184,7 @@
           resultEl.appendChild(controls);
         } catch (error) {
           clearNode(resultEl);
-          resultEl.appendChild(el('div', { className: 'alert danger', text: global.AgriPuterAI.handleError(error) }));
+          resultEl.appendChild(el('div', { className: 'alert danger', text: error.message || 'AI উত্তর তৈরি করা যায়নি।' }));
         }
       })();
     }
@@ -242,41 +238,8 @@
       });
     }
 
-    async function refreshAuthStatus() {
-      if (!global.AgriPuterAI) return;
-      try {
-        await global.AgriPuterAI.initialize();
-        const signedIn = global.AgriPuterAI.isAuthenticated();
-        if (authStatus) {
-          authStatus.textContent = signedIn ? 'Puter লগইন আছে — AI ব্যবহার প্রস্তুত' : 'Puter লগইন প্রয়োজন — AI ব্যবহার হলে আপনার Puter ব্যালেন্স/কোটা ব্যবহার হবে';
-          authStatus.className = `alert ${signedIn ? 'success' : 'info'}`;
-        }
-        if (loginBtn) loginBtn.hidden = signedIn;
-        if (logoutBtn) logoutBtn.hidden = !signedIn;
-      } catch (error) {
-        if (authStatus) {
-          authStatus.textContent = global.AgriPuterAI.handleError(error);
-          authStatus.className = 'alert danger';
-        }
-      }
-    }
-
-    if (loginBtn) loginBtn.addEventListener('click', async () => {
-      try {
-        await global.AgriPuterAI.login();
-        await refreshAuthStatus();
-        global.AppShell?.toast('Puter লগইন সফল হয়েছে', 'success');
-      } catch (error) {
-        global.AppShell?.toast(global.AgriPuterAI.handleError(error), 'error');
-      }
-    });
-    if (logoutBtn) logoutBtn.addEventListener('click', async () => {
-      await global.AgriPuterAI.logout();
-      await refreshAuthStatus();
-    });
     const clearBtn = document.getElementById('voiceClearBtn');
     if (clearBtn) clearBtn.addEventListener('click', () => {
-      global.AgriPuterAI.clearConversation();
       clearNode(resultEl);
       if (input) input.value = '';
     });
@@ -289,5 +252,5 @@
     }
   }
 
-  global.AgriVoice = { speakBengali, stopSpeaking, matchVoiceQuery, initVoicePage };
+  global.VoiceModule = { speakBengali, stopSpeaking, matchVoiceQuery, initVoicePage };
 })(this);
