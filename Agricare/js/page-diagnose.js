@@ -423,6 +423,43 @@
     document.body.appendChild(backdrop);
   }
 
+  function renderPuterDiagnosis(text, latencyMs) {
+    const container = document.getElementById('pestResult');
+    if (!container) return;
+    const { el, clearNode } = global.Security;
+    clearNode(container);
+
+    const card = el('div', { className: 'diag-card' });
+    card.appendChild(el('div', { className: 'diag-header' }, [
+      el('div', {}, [
+        el('div', { className: 'diag-title', text: 'Puter Vision AI — ছবি বিশ্লেষণ' }),
+        el('div', { className: 'diag-subtitle', text: `আপলোড করা ছবির AI ব্যাখ্যা · সময়: ${latencyMs.toLocaleString('bn-BD')} ms` })
+      ]),
+      el('span', { className: 'tag warning', text: 'নিশ্চিত রোগ নয়' })
+    ]));
+    card.appendChild(el('pre', {
+      style: 'white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.65;margin:10px 0;color:var(--ink-secondary);',
+      text: String(text || 'বিশ্লেষণ পাওয়া যায়নি')
+    }));
+    card.appendChild(el('p', {
+      style: 'font-size:12px;color:var(--muted);',
+      text: 'এই ফলাফল নিশ্চিত রোগ নির্ণয় নয়। ছবি অস্পষ্ট হলে নতুন পরিষ্কার ছবি দিন এবং স্থানীয় কৃষি অফিসে যোগাযোগ করুন।'
+    }));
+    card.appendChild(el('button', {
+      type: 'button',
+      className: 'secondary-btn',
+      onClick: async () => {
+        try {
+          await navigator.clipboard.writeText(String(text || ''));
+          global.AppShell?.toast('বিশ্লেষণ কপি হয়েছে', 'success');
+        } catch (_) {
+          global.AppShell?.toast('কপি করা যায়নি', 'error');
+        }
+      }
+    }, [el('i', { className: 'fa-solid fa-copy', 'aria-hidden': 'true' }), ' ফলাফল কপি করুন']));
+    container.appendChild(card);
+  }
+
   function initScannerTab() {
     const fileInput = document.getElementById('pestImage');
     const cropSelect = document.getElementById('pestCrop');
