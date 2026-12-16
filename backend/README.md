@@ -46,6 +46,17 @@ GitHub Pages hosts static files; a GitHub Actions secret does not start the Fast
 
 The diagnosis/voice pages show a specific configuration error if GitHub Pages is used without an API URL. Non-JSON responses include the HTTP status so an API URL that points to the static Pages site can be identified quickly.
 
+## Electron and Android packaging
+
+Do not bundle `backend/.env`, `GEMINI_API_KEY`, or the Python server in Electron or the APK. Deploy the API once to an HTTPS host (the Render Blueprint above is one option); the installed apps then call that remote API and do not need a local Python process. AI features require internet access.
+
+- For a simple build, set the public API origin in `Agricare/js/ai-config.js` before packaging. The origin is not a secret.
+- Electron can instead expose `window.AGRICARE_RUNTIME_CONFIG = { apiBaseUrl: 'https://your-api-host' }` from its preload script before the page loads. Keep `contextIsolation` enabled and expose only this public URL, never the API key.
+- For an Android WebView package, set the same public HTTPS origin in the packaged `ai-config.js` (or inject the `AGRICARE_RUNTIME_CONFIG` object before loading the app page) and grant the app internet permission. Do not use `127.0.0.1` for the production API; on a phone that address means the phone itself.
+- If using a custom API domain rather than `*.onrender.com`, add that exact HTTPS host to the `connect-src` Content Security Policy on `diagnose.html` and `voice.html`.
+
+The current Render Blueprint is a hosted Python API, not a local server dependency. If the deployment platform sleeps or is unavailable, the mobile app cannot use Gemini until the hosted API responds. A managed/serverless API host can be substituted later without changing the app as long as it implements the same `/api/ai/*` endpoints.
+
 The current CORS configuration is permissive for local development. Before public deployment, restrict `allow_origins` to the frontend origin, configure HTTPS, and add real user authentication / gateway quotas and a shared rate limiter; the in-process IP limit is only a basic safeguard and is not sufficient by itself for a public service using a billable API key. Keep the frontend and API same-origin where possible, or configure the production API origin in `window.AGRICARE_API_BASE_URL` and allow that origin in the page CSP and backend CORS settings.
 
 ## Class names

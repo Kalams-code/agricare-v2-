@@ -5,15 +5,17 @@
   function apiBaseUrl() {
     const configured = String(global.AGRICARE_API_BASE_URL || '').trim().replace(/\/$/, '');
     if (configured) return configured;
-    const isSeparateLocalFrontend = location.protocol === 'file:' ||
+    const isSeparateLocalFrontend = location.protocol === 'http:' &&
       (['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '8000');
     return isSeparateLocalFrontend ? 'http://127.0.0.1:8000' : '';
   }
 
   async function request(path, options) {
     const baseUrl = apiBaseUrl();
-    if (!baseUrl && location.hostname.endsWith('github.io')) {
-      throw new Error('AI ব্যাকএন্ডের ঠিকানা সেট করা নেই। Agricare/js/ai-config.js-এ চালু API সার্ভারের URL দিন; GitHub Pages একা Python API চালাতে পারে না।');
+    const isPackagedApp = location.protocol === 'file:' ||
+      location.protocol === 'capacitor:' || location.protocol === 'app:';
+    if (!baseUrl && (location.hostname.endsWith('github.io') || isPackagedApp)) {
+      throw new Error('AI ব্যাকএন্ডের HTTPS URL সেট করা নেই। প্যাকেজ করার আগে js/ai-config.js-এ AGRICARE_API_BASE_URL দিন অথবা নেটিভ অ্যাপ থেকে AGRICARE_RUNTIME_CONFIG.apiBaseUrl দিন। Gemini key অ্যাপে যোগ করবেন না।');
     }
 
     let response;
