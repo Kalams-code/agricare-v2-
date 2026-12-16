@@ -72,11 +72,36 @@ When real-time weather, market, or government information is needed, say that li
 
   function clearConversation() { conversation = []; }
 
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('ছবিটি পড়া যায়নি।'));
+      reader.readAsDataURL(blob);
+    });
+  }
+
   async function analyzeImage(file, question, options = {}) {
     await requireReady();
     if (!(file instanceof Blob) && typeof file !== 'string') throw new Error('সঠিক ছবি ফাইল পাওয়া যায়নি।');
+    const imageUrl = file instanceof Blob ? await blobToDataUrl(file) : file;
+    if (!imageUrl) throw new Error('ছবির ডেটা পাওয়া যায়নি।');
     const prompt = question || 'এই কৃষি ছবিটি বিশ্লেষণ করুন।';
-    const result = await global.puter.ai.chat(prompt, file, false, { normalize: true, ...options });
+    const messages = [
+      { role: 'system', content: SYSTEM_PROMPT },
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: prompt },
+          { type: 'image_url', image_url: { url: imageUrl } }
+        ]
+      }
+    ];
+    const result = await global.puter.ai.chat(messages, {
+      model: options.model || 'gpt-4o-mini',
+      normalize: true,
+      ...options
+    });
     const text = extractText(result).trim();
     if (!text) throw new Error('ছবির বিশ্লেষণ পাওয়া যায়নি। স্পষ্ট আরেকটি ছবি দিন।');
     return text;

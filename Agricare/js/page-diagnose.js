@@ -537,8 +537,7 @@
         try {
           const crop = cropSelect ? cropSelect.value : 'ধান';
           await global.AgriPuterAI.initialize();
-          const blob = dataUrlToBlob(currentImageDataUrl);
-          const text = await global.AgriPuterAI.diagnoseCrop(blob, crop, global.Storage.getLang() === 'en' ? 'en' : 'bn');
+          const text = await global.AgriPuterAI.diagnoseCrop(currentImageDataUrl, crop, global.Storage.getLang() === 'en' ? 'en' : 'bn');
           if (laser) laser.hidden = true;
           analyzeBtn.disabled = false;
           renderPuterDiagnosis(text, Math.max(120, Math.round(performance.now() - t0)));
