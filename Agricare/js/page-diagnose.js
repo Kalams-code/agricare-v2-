@@ -139,6 +139,8 @@
     }
 
     container.appendChild(card);
+    container.classList.add('show');
+    container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   async function requestDiagnosis(crop) {
@@ -458,6 +460,8 @@
       }
     }, [el('i', { className: 'fa-solid fa-copy', 'aria-hidden': 'true' }), ' ফলাফল কপি করুন']));
     container.appendChild(card);
+    container.classList.add('show');
+    container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function initScannerTab() {
@@ -691,5 +695,6 @@
     initOcrTab();
   }
 
-  global.DiagnosePage = global.DiagnosePage || { initDiagnosePage };
+  global.renderPuterDiagnosis = renderPuterDiagnosis;
+  global.DiagnosePage = global.DiagnosePage || { initDiagnosePage, renderPuterDiagnosis };
 })(window);
