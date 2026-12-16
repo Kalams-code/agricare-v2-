@@ -239,6 +239,8 @@ def health() -> dict:
         "input_size": list(IMAGE_SIZE),
         "class_count": len(class_names),
         "class_names": class_names,
+        "ai_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
+        "ai_model": GOOGLE_AI_MODEL,
     }
 
 

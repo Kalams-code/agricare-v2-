@@ -34,6 +34,18 @@ The diagnosis scanner sends the EXIF-stripped, compressed image and selected cro
 
 The key is read only by `backend/main.py`; missing configuration returns HTTP 503. AI upload limits are 5 MB for leaf images and 10 MB for OCR documents. AI endpoints also have an in-process per-IP request limit.
 
+## Deploying the API for GitHub Pages
+
+GitHub Pages hosts static files; a GitHub Actions secret does not start the FastAPI server or make the secret available to a running API. This repository includes a Render Blueprint in `render.yaml` for the backend:
+
+1. In Render, create a Blueprint deployment from this GitHub repository and deploy the `agricare-api` web service.
+2. In the Render service's Environment settings, set `GEMINI_API_KEY` to the rotated Gemini key. Do not rely on the GitHub Actions secret for the running service.
+3. After deployment, check `https://<your-render-service>.onrender.com/health`; it should return JSON and show `ai_configured: true`.
+4. Put the backend's public base URL (no trailing slash) in `Agricare/js/ai-config.js` as the value of `window.AGRICARE_API_BASE_URL`, then commit/push that public URL configuration. It is an address, not a secret. The frontend is already CSP-configured for Render-hosted APIs.
+5. Redeploy/refresh the GitHub Pages site and retry chat or image analysis.
+
+The diagnosis/voice pages show a specific configuration error if GitHub Pages is used without an API URL. Non-JSON responses include the HTTP status so an API URL that points to the static Pages site can be identified quickly.
+
 The current CORS configuration is permissive for local development. Before public deployment, restrict `allow_origins` to the frontend origin, configure HTTPS, and add real user authentication / gateway quotas and a shared rate limiter; the in-process IP limit is only a basic safeguard and is not sufficient by itself for a public service using a billable API key. Keep the frontend and API same-origin where possible, or configure the production API origin in `window.AGRICARE_API_BASE_URL` and allow that origin in the page CSP and backend CORS settings.
 
 ## Class names

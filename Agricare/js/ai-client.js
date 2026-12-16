@@ -11,9 +11,14 @@
   }
 
   async function request(path, options) {
+    const baseUrl = apiBaseUrl();
+    if (!baseUrl && location.hostname.endsWith('github.io')) {
+      throw new Error('AI ব্যাকএন্ডের ঠিকানা সেট করা নেই। Agricare/js/ai-config.js-এ চালু API সার্ভারের URL দিন; GitHub Pages একা Python API চালাতে পারে না।');
+    }
+
     let response;
     try {
-      response = await fetch(`${apiBaseUrl()}${path}`, options);
+      response = await fetch(`${baseUrl}${path}`, options);
     } catch (_) {
       throw new Error('AgriCare AI সার্ভারে সংযোগ করা যায়নি। সার্ভার চালু আছে কি না পরীক্ষা করুন।');
     }
@@ -22,7 +27,7 @@
     try {
       body = await response.json();
     } catch (_) {
-      throw new Error('সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি।');
+      throw new Error(`AI API থেকে JSON উত্তর পাওয়া যায়নি (HTTP ${response.status})। API URL সঠিক কি না এবং Python backend deploy/running আছে কি না যাচাই করুন।`);
     }
     if (!response.ok) {
       throw new Error(typeof body.detail === 'string' ? body.detail : 'AI অনুরোধ সম্পন্ন হয়নি।');
