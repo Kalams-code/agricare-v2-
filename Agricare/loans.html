@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#064e3b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>কৃষি ঋণ ও কৃষক কল্যাণ | AgriCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="loans">
+  <div class="app">
+    <div class="page">
+      <header class="back-header">
+        <a class="back-btn" href="index.html" aria-label="হোমে ফিরুন"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></a>
+        <div class="back-header-text">
+          <h1 class="back-title" data-bn="কৃষি ঋণ ও কৃষক কল্যাণ" data-en="Farmers' Welfare & Loans">কৃষি ঋণ ও কৃষক কল্যাণ</h1>
+          <p class="back-sub">বাংলাদেশ ব্যাংক ২০২৬–২৭ নীতিমালা, ধাপ ও সরকারি সুবিধা</p>
+        </div>
+        <div class="header-mini-actions">
+          <button class="icon-btn" type="button" id="sunlightBtn" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+          <button class="icon-btn" type="button" id="langBtn">EN</button>
+        </div>
+      </header>
+
+      <main class="subpage-content">
+        <div class="segmented-tabs" role="tablist">
+          <button type="button" class="seg-tab active" data-loan-tab="schemes">ঋণ ও আবেদন প্রক্রিয়া</button>
+          <button type="button" class="seg-tab" data-loan-tab="welfare">কৃষক কল্যাণ ও সুবিধা</button>
+          <button type="button" class="seg-tab" data-loan-tab="calculator">ক্যালকুলেটর ও কাগজপত্র</button>
+        </div>
+
+        <!-- TAB 1: LOAN SCHEMES ACCORDION + 6-STEP TIMELINE + RIGHTS -->
+        <section id="loanTabSchemes">
+          <div class="panel">
+            <h3><i class="fa-solid fa-landmark" aria-hidden="true"></i> ২০২৬–২৭ সরকারি কৃষি ঋণ স্কিমসমূহ</h3>
+            <div id="loanSchemesList"></div>
+          </div>
+
+          <div class="panel">
+            <h3><i class="fa-solid fa-list-ol" aria-hidden="true"></i> ধাপে ধাপে কৃষি ঋণ পাওয়ার সম্পূর্ণ প্রক্রিয়া</h3>
+            <div class="step-timeline" id="loanStepsTimeline"></div>
+          </div>
+
+          <div class="alert success" style="flex-direction:column;">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <i class="fa-solid fa-scale-balanced" aria-hidden="true" style="font-size:19px;"></i>
+              <div>
+                <strong>কৃষকের আইনি অধিকার ও হয়রানি প্রতিরোধ (বাংলাদেশ ব্যাংক):</strong><br>
+                • ২০২৬–২৭ অর্থবছরে জাতীয় কৃষি ঋণ লক্ষ্যমাত্রা <strong>৳৬০,০০০ কোটি</strong>।<br>
+                • নির্ধারিত সরল সুদের বাইরে কোনো প্রসেসিং ফি, মনিটরিং ফি বা গোপন চার্জ নেওয়া সম্পূর্ণ অবৈধ।<br>
+                • ব্যাংক অযথা ঘোরানো, ঘুষ দাবি বা ঋণ দিতে অস্বীকৃতি জানালে সরাসরি অভিযোগ করুন:
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <a class="secondary-btn" href="tel:16236"><i class="fa-solid fa-phone" aria-hidden="true"></i> ১৬২৩৬ (বাংলাদেশ ব্যাংক)</a>
+              <a class="secondary-btn" href="tel:16123"><i class="fa-solid fa-headset" aria-hidden="true"></i> ১৬১২৩ (কৃষি কল সেন্টার)</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: FARMERS' WELFARE, SUBSIDIES & INSURANCE -->
+        <section id="loanTabWelfare" hidden>
+          <div id="welfareGuidesList"></div>
+        </section>
+
+        <!-- TAB 3: SMART CALCULATOR + CIB BADGE + DOCUMENT CHECKLIST -->
+        <section id="loanTabCalculator" hidden>
+          <div class="panel">
+            <h3><i class="fa-solid fa-calculator" aria-hidden="true"></i> স্মার্ট কৃষি ঋণ ক্যালকুলেটর</h3>
+            <div class="field">
+              <label for="loanAmount">ঋণের পরিমাণ (৳)</label>
+              <input id="loanAmount" type="number" min="1000" step="1000" value="50000">
+              <div class="quick-amt-row" id="quickLoanAmountChips"></div>
+            </div>
+            <div class="market-form-grid">
+              <div class="field">
+                <label for="loanRatePreset">সুদের হার</label>
+                <select id="loanRatePreset">
+                  <option value="4">৪% রেয়াতি (ডাল/সরিষা/মসলা)</option>
+                  <option value="7">৭% উত্তরবঙ্গ/পুনঃঅর্থায়ন</option>
+                  <option value="8">৮% সর্বোচ্চ ফসল ঋণ</option>
+                  <option value="5">৫% পাহাড়ি অঞ্চল</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="loanTenureMonths">মেয়াদ</label>
+                <select id="loanTenureMonths">
+                  <option value="6">৬ মাস</option>
+                  <option value="12" selected>১২ মাস (১ বছর)</option>
+                  <option value="24">২৪ মাস (২ বছর)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="primary-btn" id="calcLoanBtn">হিসাব দেখুন</button>
+            <div id="loanCalcResult" class="result" style="background:transparent;border:none;padding:12px 0 0;box-shadow:none;"></div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> প্রয়োজনীয় কাগজপত্র</h3>
+              <span class="tag" id="loanChecklistProgressText">০/৬টি প্রস্তুত</span>
+            </div>
+            <div class="cat-bar-track" style="margin-bottom:12px;">
+              <div class="cat-bar-fill" id="loanChecklistProgressBar" style="width:0%;"></div>
+            </div>
+            <div id="loanChecklistWrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="মূল নেভিগেশন">
+      <a href="index.html" class="nav-item active" data-nav="home"><span class="nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="nav-label">হোম</span></a>
+      <a href="voice.html" class="nav-item" data-nav="voice"><span class="nav-icon"><i class="fa-solid fa-microphone" aria-hidden="true"></i></span><span class="nav-label">ভয়েস</span></a>
+      <a href="diagnose.html" class="nav-item" data-nav="diagnose"><span class="nav-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></span><span class="nav-label">স্ক্যান</span></a>
+      <a href="market.html" class="nav-item" data-nav="market"><span class="nav-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><span class="nav-label">বাজার</span></a>
+      <a href="profile.html" class="nav-item" data-nav="profile"><span class="nav-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span class="nav-label">প্রোফাইল</span></a>
+    </nav>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/security.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app-shell.js"></script>
+  <script src="js/page-finance.js"></script>
+</body>
+</html>
